@@ -59,7 +59,6 @@ app.post("/api/contact", async (req, res) => {
     return res.status(400).json({ message: "Invalid CAPTCHA code" });
   }
 
-  // ✅ Email Options
   const mailOptions = {
     from: `"Website Contact" <${process.env.TITAN_USER}>`, // MUST match auth user
     to: "amar@railmetals.net",
