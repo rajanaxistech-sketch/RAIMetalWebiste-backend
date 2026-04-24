@@ -7,6 +7,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// ✅ ADD THIS HERE
+app.get("/", (req, res) => {
+  res.send("RAI Metals API is running 🚀");
+});
+
 // ✅ Titan SMTP (CORRECT)
 const transporter = nodemailer.createTransport({
   service: "gmail",
