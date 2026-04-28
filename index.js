@@ -14,18 +14,18 @@ app.get("/", (req, res) => {
 
 // ✅ Titan SMTP (CORRECT)
 const transporter = nodemailer.createTransport({
-  service: "gmail",
-  port: 587,
-  secure: false,
+  host: "smtp.zoho.com",
+  port: 465,
+  secure: true, // use SSL
   auth: {
-    user: process.env.TITAN_USER,
-    pass: process.env.TITAN_PASS,
+    user: process.env.ZOHO_USER,
+    pass: process.env.ZOHO_PASS,
   },
 });
 
 // ✅ Debug (remove later)
-console.log("TITAN_USER:", process.env.TITAN_USER);
-console.log("TITAN_PASS:", process.env.TITAN_PASS ? "Loaded" : "Missing");
+console.log("ZOHO_USER:", process.env.ZOHO_USER);
+console.log("ZOHO_PASS:", process.env.ZOHO_PASS ? "Loaded" : "Missing");
 
 // Verify SMTP connection
 transporter.verify((error, success) => {
@@ -38,6 +38,8 @@ transporter.verify((error, success) => {
 
 app.post("/api/contact", async (req, res) => {
   const { name, email, subject, phone, message, captcha, captchaCode } = req.body;
+
+  console.log("Received contact form submission:", { name, email, subject, phone, message, captcha, captchaCode });
 
   // Validation
   if (!name || name.length < 2 || !/^[a-zA-Z\s]+$/.test(name)) {
@@ -65,7 +67,7 @@ app.post("/api/contact", async (req, res) => {
   }
 
   const mailOptions = {
-    from: `"Website Contact" <${process.env.TITAN_USER}>`, // MUST match auth user
+    from: `"Website Contact" <${process.env.ZOHO_USER}>`, // MUST match auth user
     to: "amar@railmetals.net",
     subject: `New Contact Form Submission: ${subject}`,
     replyTo: email,
@@ -143,7 +145,7 @@ app.post("/api/contact", async (req, res) => {
 
     res.status(200).json({ message: "Message sent successfully" });
   } catch (error) {
-    console.error("EMAIL ERROR:", error);
+    console.log("EMAIL ERROR:", error);
     res.status(500).json({ message: "Failed to send message" });
   }
 });
