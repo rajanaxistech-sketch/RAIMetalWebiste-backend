@@ -50,10 +50,6 @@ app.post("/api/contact", async (req, res) => {
     return res.status(400).json({ message: "Invalid email" });
   }
 
-  if (phone && !/^\d{15}$/.test(phone)) {
-    return res.status(400).json({ message: "Invalid phone number" });
-  }
-
   if (!subject || subject.length < 5) {
     return res.status(400).json({ message: "Subject must be at least 5 characters" });
   }
