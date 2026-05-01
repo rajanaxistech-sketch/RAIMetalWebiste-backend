@@ -50,7 +50,7 @@ app.post("/api/contact", async (req, res) => {
     return res.status(400).json({ message: "Invalid email" });
   }
 
-  if (phone && !/^\d{10}$/.test(phone)) {
+  if (phone && !/^\d{15}$/.test(phone)) {
     return res.status(400).json({ message: "Invalid phone number" });
   }
 
