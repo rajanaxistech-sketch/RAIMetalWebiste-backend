@@ -67,10 +67,10 @@ app.post("/api/contact", async (req, res) => {
   }
 
   const mailOptions = {
-    from: `"Website Contact" <${process.env.ZOHO_USER}>`, // MUST match auth user
-    to: "amar@railmetals.net",
+    from: `"Website Contact" <${process.env.ZOHO_USER}>`,
+    to: process.env.ZOHO_USER, // ✅ YOU receive this
     subject: `New Contact Form Submission: ${subject}`,
-    replyTo: email,
+    replyTo: email, // ✅ so you can reply directly to user
     html: `
      <head>
     <style>
